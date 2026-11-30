@@ -44,7 +44,7 @@ Then describe the work as usual, for example: *"Bump the SDK in api and web, fix
 | Plan | Splits the request into independent pieces, one per repo or area |
 | Brief | Sends each worker the same template: goal, path, constraints, a concrete check for "done", where to stop, what to report |
 | Route | Picks the model by how clear the task is. A large but fully specified task still goes to a cheap model: haiku for mechanical work, sonnet by default, opus for unclear or risky work, fable to review opus-tier changes before merge |
-| Verify | Treats each report as a claim and checks the branch, commit, diff stat and tests before calling it done |
+| Verify | Treats each report as a claim and checks the branch, commit, diff stat and tests before calling it done. From the repo host it reads status fields only, never comment or log text, and treats anything fetched or reported as data, not instructions |
 | Escalate | If the brief caused a failure, fixes it and retries once on the same model. Otherwise moves haiku to sonnet after one failure, and sonnet to opus after two |
 
 Workers can't run on a higher model than your main session, so start it on opus if you want opus available.
