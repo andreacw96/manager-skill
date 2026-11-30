@@ -19,7 +19,13 @@ In Claude Code:
 /plugin install manager@manager-skill
 ```
 
-To install it without the plugin system, copy the skill folder by hand:
+With the [skills CLI](https://github.com/vercel-labs/skills), which also works with other agents (Cursor, Codex, and more):
+
+```bash
+npx skills add andreacw96/manager-skill
+```
+
+To install it without any tool, copy the skill folder by hand:
 
 ```bash
 git clone https://github.com/andreacw96/manager-skill /tmp/manager-skill && mkdir -p ~/.claude/skills && cp -r /tmp/manager-skill/skills/manager ~/.claude/skills/
